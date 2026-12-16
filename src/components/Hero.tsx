@@ -65,16 +65,16 @@ export default function Hero() {
                         <span>CS & Physics Honours</span>
                     </div>
                     <div className="trust-item">
-                        <span className="trust-icon">⭐</span>
-                        <span>5.0 Rating</span>
+                        <span className="trust-icon">📍</span>
+                        <span>Based in Winnipeg, MB</span>
                     </div>
                     <div className="trust-item">
-                        <span className="trust-icon">📈</span>
-                        <span>100+ Students</span>
+                        <span className="trust-icon">💻</span>
+                        <span>Online across Canada</span>
                     </div>
                     <div className="trust-item">
-                        <span className="trust-icon">🇨🇦</span>
-                        <span>Based in Canada</span>
+                        <span className="trust-icon">✅</span>
+                        <span>Free first consultation</span>
                     </div>
                 </div>
             </div>

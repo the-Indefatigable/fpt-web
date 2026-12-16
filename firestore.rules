@@ -2,18 +2,27 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Only the site owner's login counts as admin. Before, any signed-in
+    // account passed, and anyone can create an email/password account with the
+    // site's public Firebase key, then read every booking.
+    // CHANGE THIS to the email you sign in to /admin with, if it differs.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'firstprincipletutoringg@gmail.com';
+    }
+
     // ── Config: site settings + booking availability ──
     // Public read (the site needs these); only a signed-in admin can change them.
     match /config/{doc} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
 
     // ── Blog posts ──
     // Public read (published state is filtered client-side); admin writes.
     match /posts/{id} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
 
     // ── Reviews / testimonials ──
@@ -21,21 +30,30 @@ service cloud.firestore {
     match /reviews/{id} {
       allow read: if true;
       allow create: if true;
-      allow update, delete: if request.auth != null;
+      allow update, delete: if isAdmin();
     }
 
     // ── Newsletter signups ──
     // Public submit; only admin can read or manage.
     match /newsletter/{id} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
 
     // ── Booking slot ledger (contains NO personal data) ──
     // Public read + reserve so the widget can show open times and lock them.
+    // The public widget may only add one time to a day's list; it can't
+    // remove or rewrite times (only the admin can, e.g. on cancel).
     match /slots/{date} {
       allow read: if true;
-      allow write: if true;
+      allow create: if request.resource.data.keys().hasOnly(['taken'])
+        && request.resource.data.taken is list
+        && request.resource.data.taken.size() == 1;
+      allow update: if request.resource.data.keys().hasOnly(['taken'])
+        && request.resource.data.taken is list
+        && request.resource.data.taken.hasAll(resource.data.taken)
+        && request.resource.data.taken.size() == resource.data.get('taken', []).size() + 1;
+      allow write: if isAdmin();
     }
 
     // ── Bookings (name / email / notes) ──
@@ -43,7 +61,7 @@ service cloud.firestore {
     // Never queried on the public path, so student contact info is never exposed.
     match /bookings/{id} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
   }
 }

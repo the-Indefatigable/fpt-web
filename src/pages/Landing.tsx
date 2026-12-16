@@ -16,8 +16,8 @@ export default function Landing() {
     return (
         <>
             <SEOHead
-                title="FirstPrinciple Tutoring — Math, Physics & CS Tutoring in Canada"
-                description="Premium 1-on-1 tutoring in Math, Physics, and Computer Science. First-principles approach that builds deep understanding. $30–$45/hr CAD. Free consultation available."
+                title="FirstPrinciple Tutoring — Math, Physics & CS Tutoring in Winnipeg and Online"
+                description="1-on-1 Math, Physics and Computer Science tutoring in Winnipeg and online across Canada, for Manitoba high school (Pre-Calculus, Physics 30S/40S) and university. First-principles approach. $30–$45/hr CAD. Free consultation."
                 canonical="https://www.firstprincipleslearningg.com/"
             />
             <Hero />
