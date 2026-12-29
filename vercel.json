@@ -3,7 +3,7 @@
     "rewrites": [
         {
             "source": "/((?!api/|assets/|manifest\\.webmanifest|sw\\.js|workbox-.*\\.js|robots\\.txt|sitemap\\.xml).*)",
-            "destination": "/index.html"
+            "destination": "/"
         }
     ],
     "headers": [
